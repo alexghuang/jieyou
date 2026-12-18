@@ -1,0 +1,20 @@
+{
+  "name": "行者解忧馆 · 忘忧小炉与宋式解忧签",
+  "short_name": "行者解忧馆",
+  "description": "宋式禅意情绪安放空间：忘忧小炉即时销毁内耗、宋式解忧签自我接纳、4-7-8颂钵正念呼吸。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F2F5F4",
+  "theme_color": "#F2F5F4",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="celadonPaperGrad" cx="50%" cy="42%" r="62%">
+      <stop offset="0%" stop-color="#F7FAF9" />
+      <stop offset="60%" stop-color="#F2F5F4" />
+      <stop offset="100%" stop-color="#E2EAE8" />
+    </radialGradient>
+    <linearGradient id="celadonInkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38646C" />
+      <stop offset="100%" stop-color="#27474D" />
+    </linearGradient>
+    <linearGradient id="cinnabarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B84339" />
+      <stop offset="100%" stop-color="#962E25" />
+    </linearGradient>
+  </defs>
+
+  <!-- 瓷青映雪底色 -->
+  <rect width="512" height="512" rx="112" fill="url(#celadonPaperGrad)" />
+
+  <!-- 汝窑天青宋式双线框 -->
+  <rect x="34" y="34" width="444" height="444" rx="86" fill="none" stroke="#38646C" stroke-width="2" stroke-opacity="0.32" />
+  <rect x="46" y="46" width="420" height="420" rx="76" fill="none" stroke="#38646C" stroke-width="1" stroke-opacity="0.18" />
+
+  <!-- 汝窑天青烟岚远山 -->
+  <path d="M 76 340 Q 155 245 245 315 T 436 290 L 436 390 Q 256 420 76 390 Z" fill="#38646C" fill-opacity="0.1" />
+  <path d="M 110 355 Q 210 270 305 330 T 420 310 L 420 395 L 110 395 Z" fill="#38646C" fill-opacity="0.15" />
+
+  <!-- 影青白瓷圆月 -->
+  <circle cx="256" cy="215" r="108" fill="#FFFFFF" fill-opacity="0.72" stroke="#38646C" stroke-width="1.5" stroke-opacity="0.26" />
+
+  <!-- 手工金石残缺双线朱砂竖印（行者） -->
+  <g transform="translate(212, 148)">
+    <rect x="0" y="0" width="88" height="134" rx="12" fill="url(#cinnabarGrad)" />
+    <rect x="7" y="7" width="74" height="120" rx="8" fill="none" stroke="#FAF7F2" stroke-width="2" stroke-opacity="0.76" />
+    <!-- 金石飞白微缺口 -->
+    <rect x="85" y="38" width="3" height="12" fill="#FFFFFF" fill-opacity="0.85" />
+    <rect x="18" y="131" width="14" height="3" fill="#F2F5F4" />
+    <text x="44" y="56" text-anchor="middle" fill="#FAF7F2" font-family="'Songti SC', 'Noto Serif SC', 'STSong', serif" font-size="42" font-weight="800">行</text>
+    <text x="44" y="108" text-anchor="middle" fill="#FAF7F2" font-family="'Songti SC', 'Noto Serif SC', 'STSong', serif" font-size="42" font-weight="800">者</text>
+  </g>
+
+  <!-- 底部天青流云线 -->
+  <path d="M 146 398 C 190 388, 225 408, 256 398 C 287 388, 322 408, 366 398" fill="none" stroke="url(#celadonInkGrad)" stroke-width="3" stroke-linecap="round" stroke-opacity="0.52" />
+</svg>

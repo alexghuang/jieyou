@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="celadon">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2F5F4" id="metaThemeColor" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="行者解忧馆" />
+  <meta name="description" content="行者解忧馆（xingzheji.com）—— 宋式禅意疗愈微工具：忘忧小炉、宋式解忧签、4-7-8呼吸光球。" />
+  <title>行者解忧馆 · 忘忧小炉与宋式解忧签</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <!-- 牧溪减笔水墨与宣纸肌理底纹层 -->
+  <div class="ink-wash-bg" aria-hidden="true"></div>
+  <div class="paper-texture" aria-hidden="true"></div>
+
+  <!-- 顶部极简宋式眉栏 -->
+  <header class="app-header">
+    <!-- 页眉右侧行内 SVG 疏竹圆月暗刻纹 -->
+    <svg class="header-bamboo-svg" viewBox="0 0 160 96" fill="none" aria-hidden="true">
+      <circle cx="116" cy="40" r="24" stroke="currentColor" stroke-width="0.9" stroke-dasharray="3 2" opacity="0.55" />
+      <path d="M134 96 C132 68 135 38 138 6" stroke="currentColor" stroke-width="1.2" opacity="0.7" />
+      <path d="M135 72 L139 71 M136 48 L140 47 M137 24 L141 23" stroke="currentColor" stroke-width="1.1" opacity="0.75" />
+      <path d="M136 48 C126 42 117 44 110 49 C119 48 128 48 136 48 Z" fill="currentColor" opacity="0.55" />
+      <path d="M137 24 C128 16 118 16 112 20 C120 20 129 22 137 24 Z" fill="currentColor" opacity="0.45" />
+      <path d="M137 24 C144 17 151 16 156 19 C149 20 143 22 137 24 Z" fill="currentColor" opacity="0.4" />
+    </svg>
+
+    <a href="https://xingzheji.com" class="brand-area" title="返回行者记主站">
+      <span class="seal-badge" aria-hidden="true">
+        <span class="seal-inner">
+          <span>行</span>
+          <span>者</span>
+        </span>
+      </span>
+      <div class="brand-titles">
+        <h1 class="app-title">行者解忧馆</h1>
+        <p class="app-subtitle">念起即觉 · 事过心清</p>
+      </div>
+    </a>
+
+    <div class="header-actions">
+      <button type="button" id="soundToggleBtn" class="icon-btn" aria-label="切换声音提示" title="颂钵雅音开关">
+        <span class="btn-dot" id="soundDot" aria-hidden="true"></span>
+        <span id="soundIcon" class="btn-symbol">雅音开</span>
+      </button>
+      <button type="button" id="themeToggleBtn" class="icon-btn" aria-label="切换宋式三色主题" title="循环切换：瓷青 / 绢本 / 黛瓦">
+        <span class="theme-swatch" id="themeSwatch" aria-hidden="true"></span>
+        <span id="themeIcon" class="btn-symbol">瓷青</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主内容区 -->
+  <main class="app-main">
+    <!-- ==================== TAB 1：忘忧小炉 ==================== -->
+    <section id="panel-furnace" class="tab-panel active" role="tabpanel" aria-labelledby="tab-furnace">
+      <div class="panel-intro">
+        <h2 class="section-heading">忘忧小炉</h2>
+        <p class="section-desc">写下无处安放的焦虑、委屈与内耗。不留痕、不保存，随火化烟。</p>
+      </div>
+
+      <div class="furnace-stage" id="furnaceStage">
+        <!-- 火星粒子特效画布 -->
+        <canvas id="fireCanvas" class="fire-canvas" aria-hidden="true"></canvas>
+
+        <!-- 影青白瓷/宣纸信笺框 -->
+        <div class="letter-paper" id="letterPaper">
+          <div class="letter-header">
+            <span class="letter-date" id="letterDate">岁次丙午 · 闲日</span>
+            <span class="letter-privacy">阅后即焚 · 零留存</span>
+          </div>
+          <textarea
+            id="worryInput"
+            class="worry-textarea"
+            maxlength="500"
+            placeholder="此刻让你辗转反侧、心里发堵的是什么？&#10;尽管写在这里吧……字句落入炉火后，便不再属于你。"
+            aria-label="写下烦忧与内耗念头"
+          ></textarea>
+          <div class="letter-footer">
+            <span class="char-counter"><span id="charCount">0</span> / 500</span>
+            <button type="button" id="clearTextBtn" class="text-link-btn">拂去重书</button>
+          </div>
+        </div>
+        <!-- 焚尽后的温柔安抚浮层 -->
+        <div class="ash-comfort-card hidden" id="ashComfortCard" aria-live="polite">
+          <div class="smoke-mark" aria-hidden="true">
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+              <path d="M12 27C10 22 15 19 14 14C13 10 18 7 21 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M19 29C18 24 23 21 22 16C21 12 25 10 27 8" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+              <path d="M8 31H28" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.45"/>
+            </svg>
+          </div>
+          <p class="comfort-quote" id="comfortQuoteText">烟消云散，旧念已随风去。你此刻很安全，也很自由。</p>
+          <button type="button" id="writeAgainBtn" class="secondary-btn">再写一纸</button>
+        </div>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="burnBtn" class="primary-btn burn-btn">
+          <span class="btn-seal-dot" aria-hidden="true"></span>
+          <span id="burnBtnText">投入忘忧小炉</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2：宋式解忧签 ==================== -->
+    <section id="panel-lots" class="tab-panel" role="tabpanel" aria-labelledby="tab-lots" hidden>
+      <div class="panel-intro">
+        <h2 class="section-heading">宋式解忧签</h2>
+        <p class="section-desc">不问吉凶，只照见本心。长按茶盏签筒两秒，取一纸松弛锦囊。</p>
+      </div>
+
+      <!-- 抽签交互区 -->
+      <div class="lot-stage" id="lotStage">
+        <div class="lot-vessel-wrapper" id="lotVesselWrapper">
+          <!-- 文房外虚线暗环 -->
+          <div class="vessel-dashed-orbit" aria-hidden="true"></div>
+          <!-- 长按进度环 -->
+          <svg class="hold-ring" viewBox="0 0 180 180" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="90" cy="90" r="82" />
+            <circle class="hold-ring-progress" id="holdProgressCircle" cx="90" cy="90" r="82" />
+          </svg>
+          <!-- 宋瓷天青签筒互动按钮 -->
+          <button
+            type="button"
+            id="drawLotBtn"
+            class="lot-vessel-btn"
+            aria-label="长按两秒抽取宋式解忧签"
+          >
+            <div class="vessel-bamboo-sticks" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="vessel-body">
+              <span class="vessel-title">解忧</span>
+              <span class="vessel-hint" id="vesselHintText">长按两秒 · 静心抽签</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- 签文展示卡片 -->
+        <article class="lot-card hidden" id="lotCard" aria-live="polite">
+          <div class="lot-card-inner">
+            <div class="lot-card-top">
+              <span class="lot-number" id="lotNumber">第 〇一 签</span>
+              <span class="lot-tag" id="lotTag">松弛 · 接纳</span>
+            </div>
+            <h3 class="lot-verse" id="lotVerse">行到水穷处，坐看云起时。</h3>
+            <div class="lot-divider" aria-hidden="true"></div>
+            <p class="lot-insight" id="lotInsight">
+              允许事情暂时没有答案。你不需要时刻保持推进，停下来喘一口气，本身就是一种了不起的修复。
+            </p>
+            <div class="lot-card-bottom">
+              <span class="lot-brand">行者解忧馆 · xingzheji.com</span>
+              <span class="lot-seal">心安</span>
+            </div>
+          </div>
+
+          <div class="lot-actions">
+            <button type="button" id="redrawLotBtn" class="secondary-btn">再抽一签</button>
+            <button type="button" id="savePosterBtn" class="primary-btn">生成宋韵壁纸</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- 壁纸预览弹窗（兼容 iOS 长按保存与桌面下载） -->
+      <div class="poster-modal hidden" id="posterModal" role="dialog" aria-modal="true" aria-labelledby="posterModalTitle">
+        <div class="poster-modal-backdrop" id="posterBackdrop"></div>
+        <div class="poster-modal-content">
+          <div class="poster-modal-header">
+            <h3 id="posterModalTitle">宋式水墨解忧签</h3>
+            <button type="button" id="closePosterBtn" class="close-modal-btn" aria-label="关闭预览">✕</button>
+          </div>
+          <div class="poster-preview-box">
+            <img id="posterPreviewImg" src="" alt="宋式解忧签竖版壁纸" />
+          </div>
+          <p class="poster-save-tip">手机端可长按上方图片保存至相册</p>
+          <div class="poster-modal-actions">
+            <a id="downloadPosterLink" href="#" download="xingzhe-jieyou-card.png" class="primary-btn">保存壁纸图片</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3：4-7-8 呼吸光球 ==================== -->
+    <section id="panel-breath" class="tab-panel" role="tabpanel" aria-labelledby="tab-breath" hidden>
+      <div class="panel-intro">
+        <h2 class="section-heading">4-7-8 呼吸光球</h2>
+        <p class="section-desc">鼻吸四息 · 屏息七拍 · 口呼八声。随颂钵泛音，让交感神经缓缓降落。</p>
+      </div>
+
+      <!-- 轮数选择 -->
+      <div class="rounds-selector" role="group" aria-label="选择呼吸练习轮数">
+        <button type="button" class="round-chip active" data-rounds="3">三轮小憩</button>
+        <button type="button" class="round-chip" data-rounds="5">五轮定心</button>
+        <button type="button" class="round-chip" data-rounds="8">八轮深眠</button>
+      </div>
+
+      <!-- 呼吸光球核心舞台 -->
+      <div class="breath-stage">
+        <div class="breath-halo-outer" id="breathHaloOuter" aria-hidden="true"></div>
+        <div class="breath-halo-mid" id="breathHaloMid" aria-hidden="true"></div>
+        <div class="breath-orb" id="breathOrb" data-phase="idle">
+          <div class="orb-core-text">
+            <span class="breath-phase-label" id="breathPhaseLabel">准备静心</span>
+            <span class="breath-timer-num" id="breathTimerNum">4 · 7 · 8</span>
+            <span class="breath-guide-sub" id="breathGuideSub">轻触下方按钮开启</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 状态与控制栏 -->
+      <div class="breath-status-bar">
+        <span class="round-progress-text" id="roundProgressText">待启 · 共 3 轮</span>
+      </div>
+
+      <div class="action-bar">
+        <button type="button" id="breathToggleBtn" class="primary-btn">
+          <span id="breathBtnText">开始呼吸</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 底部自营好物克制导流挂载位 -->
+    <div id="shopPromoMount" class="shop-promo-mount" aria-label="器物结缘"></div>
+  </main>
+
+  <!-- 底部宋式三栏导航 -->
+  <nav class="bottom-nav" role="tablist" aria-label="解忧功能切换">
+    <button
+      type="button"
+      id="tab-furnace"
+      class="nav-tab active"
+      role="tab"
+      aria-selected="true"
+      aria-controls="panel-furnace"
+      data-target="panel-furnace"
+    >
+      <span class="nav-glyph" aria-hidden="true">炉</span>
+      <span class="nav-label">忘忧小炉</span>
+    </button>
+    <button
+      type="button"
+      id="tab-lots"
+      class="nav-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-lots"
+      data-target="panel-lots"
+    >
+      <span class="nav-glyph" aria-hidden="true">签</span>
+      <span class="nav-label">解忧签</span>
+    </button>
+    <button
+      type="button"
+      id="tab-breath"
+      class="nav-tab"
+      role="tab"
+      aria-selected="false"
+      aria-controls="panel-breath"
+      data-target="panel-breath"
+    >
+      <span class="nav-glyph" aria-hidden="true">息</span>
+      <span class="nav-label">调息球</span>
+    </button>
+  </nav>
+
+  <!-- 页脚极简导航落款 -->
+  <footer class="app-footer">
+    <a href="https://xingzheji.com" class="back-home-link">
+      ← 返回行者记 · xingzheji.com
+    </a>
+  </footer>
+
+  <!-- 脚本按依赖顺序加载 -->
+  <script src="./quotes.js"></script>
+  <script src="./app.js"></script>
+  <script src="./shop-promo.js" defer></script>
+</body>
+</html>
